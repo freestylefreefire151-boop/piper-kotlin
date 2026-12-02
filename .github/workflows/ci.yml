@@ -31,7 +31,7 @@ jobs:
           # (CI failed in this step with 'Failed to find package tools').
           packages: platform-tools
       - name: Install Android packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.1"
       - uses: gradle/actions/setup-gradle@v4
       - name: Run JVM unit tests
         run: ./gradlew test --stacktrace
@@ -61,9 +61,11 @@ jobs:
           path: ${{ env.ANDROID_HOME }}/ndk
           key: ndk-${{ env.NDK_VERSION }}-${{ runner.os }}
       - name: Install Android packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;$NDK_VERSION"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.1" "ndk;$NDK_VERSION"
       - name: Fetch native deps
         run: ./scripts/fetch-native-deps.sh
+      - name: Stage eSpeak data
+        run: ./scripts/stage-espeak-data.sh
       - uses: gradle/actions/setup-gradle@v4
       # Verifies the piper1-gpl patch applies at configure time and the C++
       # compiles for arm64-v8a, armeabi-v7a and x86_64.

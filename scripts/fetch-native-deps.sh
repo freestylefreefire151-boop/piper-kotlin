@@ -33,16 +33,16 @@ mkdir -p "$ORT_DIR/include" "$ORT_DIR/lib"
 
 AAR_URL="https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/${ORT_VERSION}/onnxruntime-android-${ORT_VERSION}.aar"
 echo "== downloading onnxruntime-android AAR $ORT_VERSION"
-curl -fL -o /tmp/onnxruntime-android.aar "$AAR_URL"
-rm -rf /tmp/ort-aar && mkdir -p /tmp/ort-aar
-unzip -q -o /tmp/onnxruntime-android.aar -d /tmp/ort-aar
+curl -fL -o "$HOME/tmp"/onnxruntime-android.aar "$AAR_URL"
+rm -rf "$HOME/tmp"/ort-aar && mkdir -p "$HOME/tmp"/ort-aar
+unzip -q -o "$HOME/tmp"/onnxruntime-android.aar -d "$HOME/tmp"/ort-aar
 
 for abi in arm64-v8a armeabi-v7a x86_64; do
   mkdir -p "$ORT_DIR/lib/$abi"
-  so="$(find /tmp/ort-aar/jni/$abi -name 'libonnxruntime.so' | head -1 || true)"
+  so="$(find "$HOME/tmp"/ort-aar/jni/$abi -name 'libonnxruntime.so' | head -1 || true)"
   if [ -z "$so" ]; then
     echo "ERROR: libonnxruntime.so not found for $abi; AAR contains:"
-    find /tmp/ort-aar/jni/$abi -type f | head -20
+    find "$HOME/tmp"/ort-aar/jni/$abi -type f | head -20
     exit 1
   fi
   cp "$so" "$ORT_DIR/lib/$abi/"
@@ -54,7 +54,7 @@ echo "== staging onnxruntime C/C++ headers from the AAR (v$ORT_VERSION)"
 # (Downloading a fixed header list from GitHub is not enough for 1.31:
 # onnxruntime_c_api.h now also includes onnxruntime_error_code.h and
 # onnxruntime_ep_c_api.h.)
-find /tmp/ort-aar/headers -name '*.h' -exec cp {} "$ORT_DIR/include/" \;
+find "$HOME/tmp"/ort-aar/headers -name '*.h' -exec cp {} "$ORT_DIR/include/" \;
 
 echo
 echo "Native deps ready. Gradle passes these to CMake automatically:"

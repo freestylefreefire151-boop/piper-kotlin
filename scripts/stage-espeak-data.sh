@@ -47,5 +47,15 @@ cp "$ESPEAK/dictsource/en_rules" "$ESPEAK/dictsource/en_list" \
 (cd "$DICT_TMP" && "$BIN" --compile=en > /dev/null)
 rm -rf "$DICT_TMP"
 
+# Hindi dictionary for hi_IN Piper voices
+echo "== compiling Hindi dictionary"
+HI_DICT_TMP="$BUILD/dict-tmp-hi"
+rm -rf "$HI_DICT_TMP"
+mkdir -p "$HI_DICT_TMP"
+cp "$ESPEAK/dictsource/hi_rules" "$ESPEAK/dictsource/hi_list" \
+   "$ESPEAK/dictsource/hi_emoji" "$HI_DICT_TMP/"
+(cd "$HI_DICT_TMP" && "$BIN" --compile=hi > /dev/null)
+rm -rf "$HI_DICT_TMP"
+
 echo "== staged at $DATA"
 ls "$DATA"

@@ -16,7 +16,8 @@ val deviceEspeakDataPath: String =
 android {
     namespace = "dev.ihorshevchuk.piper.engine"
     compileSdk = 35
-    ndkVersion = providers.gradleProperty("piper.ndkVersion").get()
+    buildToolsVersion = "35.0.1"
+ndkVersion = providers.gradleProperty("piper.ndkVersion").get()
 
     defaultConfig {
         minSdk = 26
@@ -40,7 +41,7 @@ android {
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
+            version = "4.3.4"
         }
     }
 
